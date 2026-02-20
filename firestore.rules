@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read/write their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Family management - parents can manage their kids
+    match /users/{userId} {
+      allow read, write: if request.auth != null && 
+        request.auth.uid == userId || 
+        request.auth.uid == resource.data.parentId;
+    }
+    
+    // User habits - users can read/write their own habits
+    match /userHabits/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Habit completions - users can read/write their own completions
+    match /habitCompletions/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Daily checklist settings - parents can manage kids' settings
+    match /dailyChecklistSettings/{kidId} {
+      allow read, write: if request.auth != null && 
+        request.auth.uid == kidId || 
+        request.auth.uid == resource.data.kidId ||
+        (request.auth != null && 
+         exists(/databases/$(database)/documents/users/$(resource.data.kidId)) &&
+         request.auth.uid == get(/databases/$(database)/documents/users/$(resource.data.kidId)).data.parentId);
+    }
+    
+    // Daily checklists - users can read/write their own checklists
+    match /dailyChecklists/{userId}/{documentId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Notifications - users can read/write their own notifications
+    match /notifications/{notificationId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+    
+    // Scheduled notifications - system access
+    match /scheduled_notifications/{notificationId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

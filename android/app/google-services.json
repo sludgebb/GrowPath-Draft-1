@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "91816406945",
+    "project_id": "growpath-b8c93",
+    "storage_bucket": "growpath-b8c93.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91816406945:android:109078e65972c9df8b65e0",
+        "android_client_info": {
+          "package_name": "com.GrowPath.GrowPath"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqo6MjWOUOPMN_m3DcJeCWvD-cGPWjwXU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91816406945:android:b2ec0a0b70640d0b8b65e0",
+        "android_client_info": {
+          "package_name": "com.example.growpath"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqo6MjWOUOPMN_m3DcJeCWvD-cGPWjwXU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
