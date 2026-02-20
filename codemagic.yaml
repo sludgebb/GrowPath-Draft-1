@@ -14,6 +14,8 @@ environment:
     - firebase_credentials
   vars:
     FLUTTER_VERSION: "3.19.0"
+    # Skip iOS builds - Windows development environment
+    skip_ios_build: true
 
 scripts:
   - name: Install Flutter dependencies
